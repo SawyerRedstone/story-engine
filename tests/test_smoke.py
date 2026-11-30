@@ -1,2 +1,2 @@
 def test_pytest_works():
-    assert 1 == 1
+    assert type(1) == int
