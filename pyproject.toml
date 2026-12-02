@@ -8,7 +8,9 @@ authors = [
     { name = "Sawyer Redstone", email = "47250827+SawyerRedstone@users.noreply.github.com" }
 ]
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "google-genai>=3.6.1",
+]
 
 [project.scripts]
 story-engine = "story_engine.engine:main"
