@@ -1,4 +1,4 @@
-from story_engine.narrator import ManualNarrator, Narrator
+from story_engine.narrator import GeminiNarrator, Narrator
 
 
 def game_loop(narrator: Narrator) -> None:
@@ -14,5 +14,5 @@ def game_loop(narrator: Narrator) -> None:
 
 def main() -> None:
     print("Testing...")
-    narrator = ManualNarrator()
+    narrator = GeminiNarrator()
     game_loop(narrator)

@@ -4,13 +4,15 @@ ManualNarrator for a narrator that just sends messages via input() (aka if I wan
 FakeNarrator for basic tests with a built-in response, etc.
 """
 
-# Make all narrator classes have type Narrator for type checking.
 from typing import Protocol
+
+from google import genai
+from google.genai.interactions import ModelParam  # Adds ModelParam for type checkers.
 
 
 class Narrator(Protocol):
     """
-    Define the Protocol so anything with a narrate() function can be a Narrator.
+    Define the Protocol so anything with a narrate() function gets treated as a Narrator by type checkers.
     """
 
     def narrate(self, context: str) -> str: ...
@@ -34,3 +36,18 @@ class FakeNarrator:
 
     def narrate(self, context: str) -> str:
         return "Yes, I am real narrator. Want to go skateboards?"
+
+
+class GeminiNarrator:
+    """
+    Free AI narrator for testing.
+    """
+
+    def __init__(self, model: ModelParam = "gemini-3.5-flash-lite") -> None:
+        # The Client object is used to make requests.
+        self.client = genai.Client()
+        self.model: ModelParam = model
+
+    def narrate(self, context: str) -> str:
+        interaction = self.client.interactions.create(model=self.model, input=context)
+        return interaction.output_text or "[The narrator stays silent.]"
