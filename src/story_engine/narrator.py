@@ -49,5 +49,7 @@ class GeminiNarrator:
         self.model: ModelParam = model
 
     def narrate(self, context: str) -> str:
-        interaction = self.client.interactions.create(model=self.model, input=context)
+        interaction = self.client.interactions.create(
+            model=self.model, input=context, store=False
+        )
         return interaction.output_text or "[The narrator stays silent.]"
