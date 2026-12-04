@@ -50,6 +50,11 @@ class GeminiNarrator:
 
     def narrate(self, context: str) -> str | None:
         interaction = self.client.interactions.create(
-            model=self.model, input=context, store=False
+            model=self.model,
+            input=context,
+            store=False,
+            system_instruction="You are the narrator of an interactive novel. "
+            "Write in 3rd person, with the user as one of the characters. "
+            "Do not play as the user. They'll tell you what they do; you just add it to the story.",
         )
         return interaction.output_text
