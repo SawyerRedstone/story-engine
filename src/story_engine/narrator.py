@@ -15,7 +15,7 @@ class Narrator(Protocol):
     Define the Protocol so anything with a narrate() function gets treated as a Narrator by type checkers.
     """
 
-    def narrate(self, context: str) -> str: ...
+    def narrate(self, context: str) -> str | None: ...
 
 
 class ManualNarrator:
@@ -24,7 +24,7 @@ class ManualNarrator:
     This makes it easier to test without paying API costs.
     """
 
-    def narrate(self, context: str) -> str:
+    def narrate(self, context: str) -> str | None:
         return input()
 
 
@@ -34,7 +34,7 @@ class FakeNarrator:
     It just returns the same message every time. Use for very basic tests.
     """
 
-    def narrate(self, context: str) -> str:
+    def narrate(self, context: str) -> str | None:
         return "Yes, I am real narrator. Want to go skateboards?"
 
 
@@ -48,8 +48,8 @@ class GeminiNarrator:
         self.client = genai.Client()
         self.model: ModelParam = model
 
-    def narrate(self, context: str) -> str:
+    def narrate(self, context: str) -> str | None:
         interaction = self.client.interactions.create(
             model=self.model, input=context, store=False
         )
-        return interaction.output_text or "[The narrator stays silent.]"
+        return interaction.output_text
