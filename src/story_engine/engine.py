@@ -7,9 +7,15 @@ def game_loop(narrator: Narrator) -> None:
         player_message = input("Player: \n")
         if player_message.lower() == "stop":
             break
-        # Narrator responds. TODO: Change argument to actual context, not just the player's message.
+        # TODO: change context to contain the full context, not just player's message.
+        # Context should have world building, then player info, then summary, then last few lines of history.
+        context = player_message
         print("Narrator:")
-        print(narrator.narrate(player_message))
+        narrator_response = narrator.narrate(context)
+        if narrator_response:
+            print(narrator_response)
+        else:
+            print("[The narrator stays silent.]")
 
 
 def main() -> None:
