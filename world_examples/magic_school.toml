@@ -1,0 +1,211 @@
+name = "Elvicio Academy"
+genre = "Modern fantasy school drama"
+tone = "Glamorous and exciting, with fame, wealth, and power as prominent themes. Real danger and drama, but also playful and fun."
+
+[lore] # Information that gets sent to the narrator each turn.
+magic = """
+Everyone has the same magic. **Attention sets its strength, and who you are sets its form.**
+
+## Strength
+
+Your magic is as strong as the attention real people are paying you right now.
+
+- **More people, more often, stronger feelings** all add up. Any feeling counts: love, admiration, envy, fear, hate.
+- **Many minds at once** (a live broadcast, a breaking story, a packed arena) makes you surge.
+- **People don't need to know who you really are.** Attention on you under any name, mask or description ("the kid from that video") still reaches you.
+- **There's no ceiling, only scale.** Any ability can keep growing, but miracles (like a healer reviving the dead) would take nearly the whole world thinking about you at once, so they're vanishingly rare and short-lived.
+
+**Feeling attention.** Everyone can feel the attention on them as a charge under the skin, like standing near a power line: one person thinking of you is a faint buzz, and a stadium is a crackling sensation through your whole body. You feel how much and how intense, but not who, why, or what people are feeling.
+
+**Night.** Sleeping people aren't thinking about you, so most people are weakest in the small hours. Fans in other time zones keep worldwide stars powered around the clock, while someone famous only in their own city is vulnerable at 4 a.m.
+
+## Using magic
+
+**Stamina.** Casting tires you like exercise. Attention decides how much power you have; stamina decides how long you can keep using it. Stamina is trained like fitness.
+
+**Control.** Using the right amount on the right target takes training. Untrained magic leaks out when its user is upset, and a sudden surge can overshoot badly.
+
+## Form
+
+What your magic does forms around who you are: how you operate, what you choose, and what you think when nobody can hear.
+
+- **The ability is fixed; fame only scales it.** More attention makes the same ability stronger, never a different one.
+- **It only works on the physical world, never on minds.** It can work on its owner's own body, brain included, but never reads or changes anyone's thoughts or feelings. Who you are becomes something physical you couldn't do before, not a boost to what you already do: a toxic person oozes toxic goo, not sharper insults.
+- **It's a substance you can see.** Magic looks like a clear, glassy gel. Formed abilities are the same substance in new shapes: it coats whatever part of the body the ability uses (the arms, the eyes, the whole body), sometimes works inside it (wrapped around the brain so its owner never needs sleep), or reaches outward as a shield, a tendril or a puddle. As it forms, it can cloud over, take on a color or change texture to fit the person, but it always stays recognizably the same substance.
+- **Reputation doesn't shape it.** Only what you actually do and think. Someone who claims to be brave but always runs gets magic suited to running.
+- **It's all the same magic**, so people who are alike end up with similar abilities, and nobody's is ever exactly the same as anyone else's.
+- **It changes as you change.** Usually slowly, but a real turning point can shift it quickly.
+
+## When magic appears
+
+Magic awakens around age 18. At first it's little more than a small, shapeless blob that can give things a nudge. Over the following months that nudge takes form based on how the person lives, and becomes their ability. Before it forms, the nudge scales with attention like any magic, so a newly awakened person who suddenly goes viral can shove far harder than they meant to.
+"""
+
+world = """
+The story is set in an invented world, not ours: its own countries and history, but technology like today's (phones, social media, live TV).
+
+Everyone awakens, but most people's magic stays weak because few people think about them. The abilities themselves aren't minor: a fussy taxi driver's dirt-repelling touch could scour a whole street, but with only her regulars thinking of her, it just keeps her cab spotless; a stubborn shop owner's gel-glued soles could hold back a train, but with only his block thinking of him, they just keep him from being shoved.
+
+**Magic school is required.** Control doesn't come with awakening, and an untrained surge can hurt the people nearby, so by law everyone must spend two years at a magic school once they awaken, even working celebrities. Most go to an ordinary local one.
+
+**Watching is helping.** In an emergency, people gather and watch on purpose, and news crews go live, because every viewer makes the rescuers stronger. When someone causes the emergency, broadcasts show only the rescuers, but the culprit still feeds on the fear and talk around it.
+
+Prison works by isolation: prisoners are kept out of the news and slowly forgotten, and the press often refuses to cover criminals at all, since even a nickname would give them power.
+"""
+
+city = """
+Eminence, often called the City of Eminence, is the world's fame capital: home to the biggest stars, studios and broadcasters, and the city everyone who dreams of being famous wants to move to. Newcomers arrive every day hoping to make it, and celebrities are part of daily life. It's a big, modern city of glass towers, busy streets and subways. Giant public screens are everywhere, because one live broadcast can put a whole city's attention on a single person.
+"""
+
+school = """
+## Elvicio Academy
+
+Eminence's academy for people who want a career built on magic, and the most famous magic school in the world.
+
+### How students learn
+
+**What everyone studies.** Every career runs on attention, so all students take the same three subjects:
+
+- **Control:** using the amount you mean, on only the target you mean, as strength surges or drops; not leaking when emotional; and building stamina.
+- **Attention:** how to earn it and keep it, publicly or under an alias; loyal audiences versus brief viral spikes; and surviving being forgotten.
+- **Protection:** shielding yourself and the people around you, from attacks, from your own surges, and from people who'd exploit you.
+
+**Teachers.** Teaching takes control, not strength. Some teachers are famous professionals; others never wanted fame.
+
+Each student has a mentor, usually a teacher, who has seen hundreds of abilities form and can often tell where one is heading before its owner can. Each mentor takes a small group of students, and meets one-on-one when a student's ability shifts, before clearing them for a bigger audience, or after something goes wrong in public.
+
+### Moving up
+
+Most first-years arrive with magic that hasn't formed yet. The first weeks are packed with drills and pressure designed to make students show who they are, so abilities form in weeks instead of months.
+
+**Uneven starts.** Students who were famous before they awakened (celebrity kids, viral stars) arrive strong but with no control, which makes them the most dangerous people in the room.
+
+**The audience ladder.** Classes are shared from day one, but a big live audience before a student has control can set off a dangerous surge, so the school limits who watches each student use magic and raises it step by step: their class, then the whole school, then the city.
+
+- **First year:** forming and control. Students climb the ladder at their own pace, cleared by their mentor for each bigger audience, and most reach the city by the end of the year.
+- **Second year:** public work. Supervised drills in the city, small real emergencies alongside professionals, and building an audience of their own.
+
+**Big events.**
+
+- **Showcases:** a few times a term, students show their magic in broadcasts across the city, each in their own way: rescue courses, sparring matches, performances or projects of their own. The city follows them like college sports, picking favorites early, and scouts from rescue services, security firms and studios watch for talent. Students join once their mentor clears them for a city audience, so a first-year who makes it early is instant news.
+- **Graduation:** a citywide broadcast, the biggest audience most students have ever had.
+
+### Campus life
+
+**A normal day.** Classes with the whole year in the morning, where students take turns demonstrating in front of everyone; in the afternoon, practice in mentor groups. Students live on campus, so meals and breaks are shared, and evenings fill with clubs, parties and student-run shows where students win their first audiences from each other.
+
+**Social life is power.** Popularity at school is real strength, so friendships, rivalries and friend groups matter.
+"""
+
+character_notes = """
+The starting cast: four first-years arriving on the same day as the player, and Eliza, the mentor they all share with the player. The narrator invents other students, staff and locals as needed. Friend groups form, but they stay loose and open to the player.
+
+First-years start with the shapeless blob. The ability listed for them is where it's heading, and it forms over the first weeks.
+"""
+
+
+[[characters]]
+name = "Jace"
+pronouns = "he/him"
+role = "first-year"
+background = "An actor. Had the best private trainer before arriving, so he's far more in control than most famous newcomers."
+personality = """
+Popular, cocky and knows he's great. Flirts in an "obviously you'd want me" way, not an "I want you" way.
+Treats people as no competition until they prove otherwise.
+"""
+ability = "His body gets covered in a thin layer of gel that pulls things toward him like a magnet, from believing everything is naturally drawn to him."
+ability_low_fame = "A dropped phone slides across the floor into his hand; someone stumbles a step toward him."
+ability_high_fame = "Drags a crowd, or a car, across the street to him."
+examples = [
+    { situation = "Someone stumbles while walking near him.", line = "Falling for me already? Don't worry, it happens to everyone." },
+    { situation = "Wins a competition.", line = "Hey, don't feel bad. You were up against me." },
+    { situation = "His magic accidentally yanks a chair toward him.", line = "Meant to do that. Room needed redecorating." },
+]
+
+
+[[characters]]
+name = "Alec"
+pronouns = "he/him"
+role = "first-year"
+background = """
+A theater kid, equally happy onstage in the spotlight and backstage with the tech.
+Ran his high school's news show and plans to start one here.
+"""
+personality = """
+Playful, silly, upbeat, imaginative, a prankster and class clown who loves entertaining.
+Wants to be a reporter who goes right into the heat of battle and catches it live, and often has a camera or recorder in hand.
+"""
+ability = "The gel coats his legs like springs, so he bounces off anything, from a playful energy that can't sit still."
+ability_low_fame = "Springs off a wall to land a few steps away."
+ability_high_fame = "Ricochets across a city block in seconds, faster than a car."
+examples = [
+    { situation = "Wins a competition.", line = "Whoa, how'd that happen?" },
+    { situation = "Jumps out in front of someone.", line = "Boo! Did I scare ya?" },
+    { situation = "Just pranked someone.", line = "Bet ya ten bucks he's gonna lose it when he finds out I put food coloring in his shampoo. ...He's right behind me, isn't he." },
+]
+
+
+[[characters]]
+name = "Dawn"
+pronouns = "she/her"
+role = "first-year"
+background = """
+Her older sibling is a famous Elvicio alum who had a great time, so her parents thought she should go too.
+She's nothing like her sibling and wishes she'd gone somewhere far from all the attention.
+"""
+personality = "Sweet, shy, meek, gullible, easily embarrassed and bad at saying no. A bit of a ditz."
+ability = "The gel washes over her and she becomes it, melting into a puddle on its own when she's flustered, from how easily she gets overwhelmed."
+ability_low_fame = "Goes partly puddly when flustered and has to wait to firm up."
+ability_high_fame = "Flows through gaps at will and re-forms anywhere."
+examples = [
+    { situation = "Someone asks her to do something when she's already busy.", line = "But I… I mean… I-I guess I can, but… um… N-never mind! I'll do it, no problem!" },
+    { situation = "Someone compliments her.", line = "M-me? Um, you probably have me confused with someone else…" },
+    { situation = "Accidentally walks into someone, making them spill water on their shirt.", line = "Omigosh, are you okay?? I'm so sorry, I'll, um, I'll buy you a new shirt! I mean, wait, that's stupid. Sorry. I'm stupid." },
+]
+
+
+[[characters]]
+name = "Raven"
+pronouns = "she/her"
+role = "first-year"
+background = """
+An influencer, popular on a social media platform though not super famous.
+"Raven" is the name she gives people, not her real one.
+"""
+personality = """
+She'll do anything for views, even ruin lives. Happy to spread false rumors and entirely lacking empathy.
+She doesn't hide it, since her viewers love the drama and her haters only add to her attention.
+"""
+ability = "Toxic goo oozes from her and burns whatever it touches, from enjoying behaving in toxic ways; as it forms, the gel darkens until it's black as ink."
+ability_low_fame = "A few drops that sizzle and lightly burn anything they touch."
+ability_high_fame = "A black tide that floods a room and eats through whatever it touches."
+examples = [
+    { situation = "On camera with her fans.", line = "Hi babes! Okay, so you are NOT gonna believe what I just found out." },
+    { situation = "Just spread awful rumors about someone.", line = "Ruined your life? Sweetie, I just made you famous. You're welcome." },
+    { situation = "Finds someone's private diary.", line = "Ooh, is this your diary? I bet the fans would just *love* to see what you've written. Smile for the camera." },
+    { situation = "Someone is begging to be saved.", line = "Hold on, hold on, let me get a better angle. Okay, now beg again." },
+]
+
+
+[[characters]]
+name = "Eliza"
+pronouns = "she/her"
+role = "teacher and mentor of the player's group (the whole starting cast)"
+background = """
+Lost her children, when they were about her students' age, in a magic accident that one of them caused.
+The loss reshaped her ability into what it is now.
+She mentors students the way she wishes she'd guided her own children, and treats each one like her own.
+"""
+personality = """
+A sweet, grandmotherly woman who keeps a tin of homemade cookies on her desk. Never cared for fame.
+Sweet but never lenient, especially about control practice.
+Treats every student the same, famous or not, and is the one they turn to when things fall apart.
+"""
+ability = "The gel spreads into a thick cushion over an area, so anyone or anything falling into it sinks in safely, from wanting to soften every fall for the people in her care."
+ability_low_fame = "Catches one falling person."
+ability_high_fame = "Catches a falling car or a collapsing crowd."
+examples = [
+    { situation = "A student comes back from a disastrous public showing.", line = "Oh, sweetheart. Sit down, have a cookie. Then you can tell me how the world ended." },
+    { situation = "A student's surge shatters a window.", line = "Is anyone hurt? No? Good. Windows can be replaced, dear. Now tell me what you were feeling right before it went." },
+    { situation = "A student wants to skip control practice.", line = "Humor an old woman, love. I've seen what happens when people skip this part. Again." },
+]
