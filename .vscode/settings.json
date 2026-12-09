@@ -6,5 +6,8 @@
       "source.fixAll": "explicit",
       "source.organizeImports": "explicit"
     }
+  },
+  "[toml]": {
+    "editor.formatOnSave": true
   }
 }
