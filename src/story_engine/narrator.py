@@ -15,7 +15,7 @@ class Narrator(Protocol):
     Define the Protocol so anything with a narrate() function gets treated as a Narrator by type checkers.
     """
 
-    def narrate(self, context: str) -> str | None: ...
+    def narrate(self, context: list) -> str | None: ...
 
 
 class ManualNarrator:
@@ -24,7 +24,7 @@ class ManualNarrator:
     This makes it easier to test without paying API costs.
     """
 
-    def narrate(self, context: str) -> str | None:
+    def narrate(self, context: list) -> str | None:
         return input()
 
 
@@ -34,7 +34,7 @@ class FakeNarrator:
     It just returns the same message every time. Use for very basic tests.
     """
 
-    def narrate(self, context: str) -> str | None:
+    def narrate(self, context: list) -> str | None:
         return "Yes, I am real narrator. Want to go skateboards?"
 
 
@@ -48,10 +48,24 @@ class GeminiNarrator:
         self.client = genai.Client()
         self.model: ModelParam = model
 
-    def narrate(self, context: str) -> str | None:
+    def narrate(self, context: list) -> str | None:
+        # Later, context will have more info than history, but not yet.
+        history = context
+
+        # Format the input for gemini's API.
+        formatted_history = []
+        for message in history:
+            message_type = "user_input" if message.role == "player" else "model_output"
+            formatted_history.append(
+                {
+                    "type": message_type,
+                    "content": [{"type": "text", "text": message.content}],
+                }
+            )
+
         interaction = self.client.interactions.create(
             model=self.model,
-            input=context,
+            input=formatted_history,
             store=False,
             system_instruction="You are the narrator of an interactive novel. "
             "Write in 3rd person, with the user as one of the characters. "
