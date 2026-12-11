@@ -31,10 +31,11 @@ def game_loop(narrator: Narrator) -> None:
         else:
             print("[The narrator stays silent.]")
 
+
 def select_narrator() -> Narrator:
-    model_name = input(f"Pick your model from {list(NARRATORS)}: ")
-    # Create an instance of that model, or crash if the narrator doesn't exist.
-    return NARRATORS[model_name]()
+    narrator_name = input(f"Pick your narrator from {list(NARRATORS)}: ")
+    # Create an instance of that narrator, or crash if no narrator with that name is found.
+    return NARRATORS[narrator_name]()
 
 
 def main() -> None:
