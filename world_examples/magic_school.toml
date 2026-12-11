@@ -2,7 +2,7 @@ name = "Elvicio Academy"
 genre = "Modern fantasy school drama"
 tone = "Glamorous and exciting, with fame, wealth, and power as prominent themes. Real danger and drama, but also playful and fun."
 
-[lore] # Information that gets sent to the narrator each turn.
+[setting] # Details the narrator needs to know about the world.
 magic = """
 Everyone has the same magic. **Attention sets its strength, and who you are sets its form.**
 
