@@ -58,3 +58,10 @@ class GeminiNarrator:
             "Do not play as the user. They'll tell you what they do; you just add it to the story.",
         )
         return interaction.output_text
+
+
+NARRATORS = {
+    "gemini": GeminiNarrator,
+    "manual": ManualNarrator,
+    "fake": FakeNarrator,
+}

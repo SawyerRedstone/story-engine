@@ -1,4 +1,4 @@
-from story_engine.narrator import GeminiNarrator, Narrator
+from story_engine.narrator import NARRATORS, Narrator
 
 
 def game_loop(narrator: Narrator) -> None:
@@ -17,8 +17,12 @@ def game_loop(narrator: Narrator) -> None:
         else:
             print("[The narrator stays silent.]")
 
+def select_narrator() -> Narrator:
+    model_name = input(f"Pick your model from {list(NARRATORS)}: ")
+    # Create an instance of that model, or crash if the narrator doesn't exist.
+    return NARRATORS[model_name]()
+
 
 def main() -> None:
-    print("Testing...")
-    narrator = GeminiNarrator()
+    narrator = select_narrator()
     game_loop(narrator)
