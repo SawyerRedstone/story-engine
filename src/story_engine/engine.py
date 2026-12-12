@@ -1,13 +1,5 @@
-from dataclasses import dataclass
-from typing import Literal
-
+from story_engine.convo_data import Context, Message
 from story_engine.narrator import NARRATORS, Narrator
-
-
-@dataclass(frozen=True)
-class Message:
-    role: Literal["narrator", "player"]
-    content: str
 
 
 def game_loop(narrator: Narrator) -> None:
@@ -22,7 +14,7 @@ def game_loop(narrator: Narrator) -> None:
         history.append(Message("player", player_message))
         # TODO: change context to contain the full context, not just history.
         # Context should have world building, then player info, then summary, then last few lines of history.
-        context = history
+        context = Context(recent_messages=history)
         print("Narrator:")
         narrator_response = narrator.narrate(context)
         if narrator_response:
