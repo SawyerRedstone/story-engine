@@ -1,8 +1,26 @@
 name = "Elvicio Academy"
 genre = "Modern fantasy school drama"
 tone = "Glamorous and exciting, with fame, wealth, and power as prominent themes. Real danger and drama, but also playful and fun."
+player = "The player is a new first-year, newly arrived in Eminence from somewhere else, starting at Elvicio shortly after awakening. Nobody knows them yet, and their magic is still a shapeless blob. Their ability forms over the first weeks from how they play: what they do, choose and think."
+opening = """
+Magic: unformed | Fame: none
 
-[setting] # Details the narrator needs to know about the world.
+The steps of Elvicio Academy are jammed. Reporters, tourists and fans pack the stairs, every phone and lens pointed at the black car at the curb, and at the boy stuck beside it.
+
+Jace. Half of Eminence has his face on a lock screen; the other half has seen it on a billboard. Right now that face is smiling for the cameras while his eyes measure the crowd between him and the doors.
+
+His gaze lands on {name}, standing a few steps up. Something in his smile changes.
+
+"No way." He points, loud enough to carry. "*You're* starting here too? Everyone, do you know who that is?"
+
+Every lens swings at once. The crowd surges toward {name}, and the faint buzz under {name}'s skin flares into a crackle, like grabbing a live wire.
+
+Jace slips past in the confusion, leaning in just long enough to murmur, "Thanks for the cover. Whoever you are." Then he's through the doors, and he doesn't look back.
+
+A reporter shoves a microphone forward, a dozen more right behind her. "Who are you? How do you know Jace?"
+"""
+
+[custom_sections] # Sections unique to this story. Add any you need.
 magic = """
 Everyone has the same magic. **Attention sets its strength, and who you are sets its form.**
 
@@ -101,6 +119,23 @@ character_notes = """
 The starting cast: four first-years arriving on the same day as the player, and Eliza, the mentor they all share with the player. The narrator invents other students, staff and locals as needed. Friend groups form, but they stay loose and open to the player.
 
 First-years start with the shapeless blob. The ability listed for them is where it's heading, and it forms over the first weeks.
+"""
+
+mechanics = """
+## What the player knows about their magic
+
+- **They know** what their ability does at its current strength, in plain words (for example, "Touching someone eases their pain"), and roughly how strong it is right now.
+- **They don't know** how far their ability can scale. The narrator reveals the bigger version the first time they're strong enough (for example, "They only meant to ease his pain, but the cut is closing under their hand").
+- **They don't know** when it's drifting. If they change as a person, they notice the ability behaving differently before they understand why.
+
+## What the narrator tracks
+
+- **Ability:** one or two sentences naming what it does and the trait behind it, e.g. "Heals others by touch, because they can't stand seeing people hurt." Only changes in personality can rewrite it, usually only a few words at a time unless it's a turning point. Hidden: the player only ever sees what the ability does right now. While it's unformed, show the first hints after a few defining choices, and let it settle within the first few weeks of school.
+- **Fame:** a rough level, not a headcount (for example: none, noticed, school-famous, city-famous, nation-famous, world-famous), nudged up or down as events happen. Live moments push strength above this level for a while, and night pulls it below. It's the baseline attention on the player, which they feel as a charge.
+
+## Status line
+
+Every narrator message starts with a status line: "Magic: [what their ability does right now] | Fame: [level]", e.g. "Magic: unformed | Fame: none". When live attention pushes them well above or below that level, add "surging" or "faded" in parentheses with a one-word cause, e.g. "Fame: none (surging: crowd)" or "Fame: city-famous (faded: night)".
 """
 
 
