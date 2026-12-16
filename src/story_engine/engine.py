@@ -2,7 +2,7 @@ from story_engine.convo_data import Context, Message
 from story_engine.narrator import NARRATORS, Narrator
 
 
-def game_loop(narrator: Narrator) -> None:
+def run_story(narrator: Narrator) -> None:
     # Store full conversation history.
     history: list[Message] = []
 
@@ -32,4 +32,4 @@ def select_narrator() -> Narrator:
 
 def main() -> None:
     narrator = select_narrator()
-    game_loop(narrator)
+    run_story(narrator)
