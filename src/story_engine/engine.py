@@ -14,7 +14,7 @@ def game_loop(narrator: Narrator) -> None:
         history.append(Message("player", player_message))
         # TODO: change context to contain the full context, not just history.
         # Context should have world building, then player info, then summary, then last few lines of history.
-        context = Context(recent_messages=history)
+        context = Context(recent_messages=tuple(history))
         print("Narrator:")
         narrator_response = narrator.narrate(context)
         if narrator_response:

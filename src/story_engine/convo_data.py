@@ -10,7 +10,7 @@ class Message:
 
 @dataclass(frozen=True)
 class Context:
-    recent_messages: list[Message]
+    recent_messages: tuple[Message, ...]
     setting: str = ""
     player: str = ""
     summary: str = ""
