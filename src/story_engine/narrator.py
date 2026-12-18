@@ -1,15 +1,15 @@
 """
-The AI stuff goes here, like AnthropicNarrator for Claude API,
+The AI stuff goes here, like GeminiNarrator for Gemini API,
 ManualNarrator for a narrator that just sends messages via input() (aka if I want to pretend to be AI for testing),
 FakeNarrator for basic tests with a built-in response, etc.
 """
 
-from typing import Protocol
+from typing import Any, Protocol
 
 from google import genai
 from google.genai.interactions import ModelParam  # Adds ModelParam for type checkers.
 
-from story_engine.convo_data import Context
+from story_engine.story import Message
 
 
 class Narrator(Protocol):
@@ -17,7 +17,9 @@ class Narrator(Protocol):
     Define the Protocol so anything with a narrate() function gets treated as a Narrator by type checkers.
     """
 
-    def narrate(self, context: Context) -> str | None: ...
+    def narrate(
+        self, messages: list[Message], knowledge: dict[str, Any]
+    ) -> str | None: ...
 
 
 class ManualNarrator:
@@ -26,7 +28,7 @@ class ManualNarrator:
     This makes it easier to test without paying API costs.
     """
 
-    def narrate(self, context: Context) -> str | None:
+    def narrate(self, messages: list[Message], knowledge: dict[str, Any]) -> str | None:
         return input()
 
 
@@ -36,7 +38,7 @@ class FakeNarrator:
     It just returns the same message every time. Use for very basic tests.
     """
 
-    def narrate(self, context: Context) -> str | None:
+    def narrate(self, messages: list[Message], knowledge: dict[str, Any]) -> str | None:
         return "Yes, I am real narrator. Want to go skateboards?"
 
 
@@ -50,10 +52,12 @@ class GeminiNarrator:
         self.client = genai.Client()
         self.model: ModelParam = model
 
-    def narrate(self, context: Context) -> str | None:
+    def narrate(self, messages: list[Message], knowledge: dict[str, Any]) -> str | None:
+        instructions = self.format_instructions(knowledge)
+
         # Format the input for gemini's API.
         formatted_history = []
-        for message in context.recent_messages:
+        for message in messages:
             message_type = "user_input" if message.role == "player" else "model_output"
             formatted_history.append(
                 {
@@ -66,9 +70,16 @@ class GeminiNarrator:
             model=self.model,
             input=formatted_history,
             store=False,
-            system_instruction=context.rules,
+            system_instruction=instructions,
         )
         return interaction.output_text
+
+    @staticmethod
+    def format_instructions(knowledge: dict[str, Any]) -> str:
+        formatted_list = []
+        for key, value in knowledge.items():
+            formatted_list.append(f"{key}: {value}")
+        return "\n".join(formatted_list)
 
 
 NARRATORS = {
