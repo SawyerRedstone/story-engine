@@ -16,4 +16,4 @@ class Story:
 
     scenario: Scenario
     messages: list[Message]
-    player: str = "Casper Hyde, he/him"  # TODO: Remove default and get actual details, and add to context.
+    player_character: str

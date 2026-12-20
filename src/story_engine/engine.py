@@ -19,7 +19,7 @@ def select_knowledge(story: Story) -> dict[str, Any]:
         "Stop when it is the player's turn to act. "
         "Only one beat per turn."
     )
-    knowledge["player"] = story.player
+    knowledge["player_character"] = story.player_character
 
     # TODO: Change this to only add sections based on keywords.
     knowledge |= story.scenario.narrator_knowledge
@@ -29,7 +29,6 @@ def select_knowledge(story: Story) -> dict[str, Any]:
 
 def run_story(story: Story, narrator: Narrator) -> None:
     # Display the opening scene.
-    # TODO: change {name} to show player name.
     print(f"Narrator: {story.scenario.opening}")
     story.messages.append(Message("narrator", story.scenario.opening))
 
@@ -54,7 +53,17 @@ def select_narrator() -> Narrator:
     return NARRATORS[narrator_name]()
 
 
+def create_player_character():
+    print("Who will you be playing in this story?")
+    name = input("Name?: ")
+    pronouns = input("Pronouns?: ")
+    # misc = input("Anything else you'd like to share about this character? Leave blank if not: ")
+    return name, f"{name}, {pronouns}."
+
+
 def main() -> None:
     narrator = select_narrator()
-    scenario = load_scenario("scenarios/magic_school.toml")
-    run_story(Story(scenario, messages=[]), narrator)
+    character_name, character_description = create_player_character()
+    scenario = load_scenario("scenarios/magic_school.toml", character_name)
+    story = Story(scenario, messages=[], player_character=character_description)
+    run_story(story, narrator)

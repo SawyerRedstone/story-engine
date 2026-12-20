@@ -1,7 +1,7 @@
-name = "Elvicio Academy"
+title = "Elvicio Academy"
 genre = "Modern fantasy school drama"  # Maybe later change to list of tags instead?
 tone = "Glamorous and exciting, with fame, wealth, and power as prominent themes. Real danger and drama, but also playful and fun."
-player_role = "The player is a new first-year, newly arrived in Eminence from somewhere else, starting at Elvicio shortly after awakening. Nobody knows them yet, and their magic is still a shapeless blob. Their ability forms over the first weeks from how they play: what they do, choose and think."
+player_character_role = "The player is a new first-year, newly arrived in Eminence from somewhere else, starting at Elvicio shortly after awakening. Nobody knows them yet, and their magic is still a shapeless blob. Their ability forms over the first weeks from how they play: what they do, choose and think."
 opening = """
 Magic: unformed | Fame: none
 
