@@ -11,7 +11,7 @@ def select_knowledge(story: Story) -> dict[str, Any]:
     """
     knowledge = {}
     # Potential rules to add:
-    # - "Do not play as the user. They'll tell you what they do; you just add it to the story.""
+    # - "Do not play as the user. They'll tell you what they do; you just add it to the story."
     # - How to deal with NSFW content.
     knowledge["rules"] = (
         "You are the narrator of an interactive novel. "
