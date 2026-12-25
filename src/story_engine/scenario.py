@@ -11,12 +11,10 @@ class Scenario:
     narrator_knowledge: dict[str, Any]
 
 
-def load_scenario(path: str, character_name: str) -> Scenario:
+def load_scenario(path: str) -> Scenario:
     with open(path, "rb") as scenario_file:
         data = tomllib.load(scenario_file)
 
-    # Add the player's chosen name to the opening.
-    data["opening"] = data["opening"].replace("{name}", character_name)
     # TODO: Make sure none of the necessary keys (like "characters") is missing.
     narrator_knowledge = {
         key: val

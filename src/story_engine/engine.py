@@ -28,10 +28,6 @@ def select_knowledge(story: Story) -> dict[str, Any]:
 
 
 def run_story(story: Story, narrator: Narrator) -> None:
-    # Display the opening scene.
-    print(f"Narrator: {story.scenario.opening}")
-    story.messages.append(Message("narrator", story.scenario.opening))
-
     # Run the story until the player says "stop".
     while True:
         player_message = input("Player: \n")
@@ -53,7 +49,7 @@ def select_narrator() -> Narrator:
     return NARRATORS[narrator_name]()
 
 
-def create_player_character():
+def create_player_character() -> tuple[str, str]:
     print("Who will you be playing in this story?")
     name = input("Name?: ")
     pronouns = input("Pronouns?: ")
@@ -61,9 +57,22 @@ def create_player_character():
     return name, f"{name}, {pronouns}."
 
 
+def create_story() -> Story:
+    character_name, character_description = create_player_character()
+    scenario = load_scenario("scenarios/magic_school.toml")
+
+    story = Story(scenario, messages=[], player_character=character_description)
+    formatted_opening = story.scenario.opening.replace("{name}", character_name)
+
+    # Display the opening scene with the player's character name inserted.
+    print(f"Narrator: {formatted_opening}")
+    story.messages.append(Message("narrator", formatted_opening))
+
+    return story
+
+
 def main() -> None:
     narrator = select_narrator()
-    character_name, character_description = create_player_character()
-    scenario = load_scenario("scenarios/magic_school.toml", character_name)
-    story = Story(scenario, messages=[], player_character=character_description)
+    # TODO: Check if player wants to resume a story instead of always creating a new one.
+    story = create_story()
     run_story(story, narrator)
