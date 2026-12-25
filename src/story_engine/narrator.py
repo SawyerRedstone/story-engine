@@ -1,7 +1,6 @@
 """
-The AI stuff goes here, like GeminiNarrator for Gemini API,
-ManualNarrator for a narrator that just sends messages via input() (aka if I want to pretend to be AI for testing),
-FakeNarrator for basic tests with a built-in response, etc.
+Narrators continue the story for the player.
+Often the narrator will be AI, but other narrators exist for easy testing.
 """
 
 from typing import Any, Protocol
@@ -39,13 +38,11 @@ class FakeNarrator:
     """
 
     def narrate(self, messages: list[Message], knowledge: dict[str, Any]) -> str | None:
-        return "Yes, I am real narrator. Want to go skateboards?"
+        return "I sure am a narrator!"
 
 
 class GeminiNarrator:
-    """
-    Free AI narrator for testing.
-    """
+    """Narrator that uses Google's Gemini API, with free options for easy testing."""
 
     def __init__(self, model: ModelParam = "gemini-3.5-flash-lite") -> None:
         # The Client object is used to make requests.

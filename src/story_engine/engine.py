@@ -7,9 +7,7 @@ from story_engine.story import Message, Story, save_story
 
 
 def select_knowledge(story: Story) -> dict[str, Any]:
-    """
-    Return a dict of all relevant information for the narrator to know right now.
-    """
+    """Return everything the narrator should know right now."""
     knowledge = {}
     # Potential rules to add:
     # - "Do not play as the user. They'll tell you what they do; you just add it to the story."
@@ -29,7 +27,7 @@ def select_knowledge(story: Story) -> dict[str, Any]:
 
 
 def run_story(story: Story, narrator: Narrator) -> None:
-    # Run the story until the player says "stop".
+    """Run the story until the player says 'stop'."""
     while True:
         player_message = input("Player: \n")
         if player_message.lower() == "stop":
@@ -63,11 +61,12 @@ def create_story() -> Story:
     character_name, character_description = create_player_character()
     scenario = load_scenario("scenarios/magic_school.toml")
 
+    timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
     story = Story(
         scenario=scenario,
         messages=[],
         player_character=character_description,
-        save_path=f"saves/{datetime.now().strftime('%Y-%m-%d_%H-%M-%S')}.json",
+        save_path=f"saves/{timestamp}.json",
     )
     formatted_opening = story.scenario.opening.replace("{name}", character_name)
 
