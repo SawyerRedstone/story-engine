@@ -1,6 +1,8 @@
 from datetime import datetime
 from typing import Any
 
+from dotenv import load_dotenv
+
 from story_engine.narrator import NARRATORS, Narrator
 from story_engine.scenario import load_scenario
 from story_engine.story import Message, Story, save_story
@@ -80,6 +82,9 @@ def create_story() -> Story:
 
 
 def main() -> None:
+    # Load API keys from the .env file.
+    load_dotenv(override=True)
+
     narrator = select_narrator()
     # TODO: Check if player wants to resume a story instead of always creating a new one.
     story = create_story()
