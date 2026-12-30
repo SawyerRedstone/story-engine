@@ -23,11 +23,14 @@ class Story:
 
 
 def save_story(story: Story) -> None:
-    # Create `saves` folder if one doesn't already exist.
-    folder = Path("saves")
+    """Write the story to its save file as JSON, replacing older versions."""
+    story_path = Path(story.save_path)
+
+    # Create the folder the save goes in if one doesn't already exist.
+    folder = story_path.parent
     folder.mkdir(exist_ok=True)
 
-    # Turn the current story data into a dict and save it to a file.
+    # Turn the story into a JSON-formatted string and write it to the save file.
     story_dict = asdict(story)
-    with open(story.save_path, "w", encoding="utf-8") as f:
-        json.dump(story_dict, f, indent=4, ensure_ascii=False)
+    json_text = json.dumps(story_dict, indent=4, ensure_ascii=False)
+    story_path.write_text(json_text, encoding="utf-8")
