@@ -19,6 +19,7 @@ def select_knowledge(story: Story) -> dict[str, Any]:
         "Write in 3rd person, with the user as one of the characters. "
         "Stop when it is the player's turn to act. "
         "Only one beat per turn."
+        # "End every turn with a hook."
     )
     knowledge["player_character"] = story.player_character
 
@@ -76,8 +77,6 @@ def create_story() -> Story:
     print(f"Narrator: {formatted_opening}")
     story.messages.append(Message("narrator", formatted_opening))
 
-    save_story(story)
-
     return story
 
 
@@ -88,4 +87,6 @@ def main() -> None:
     narrator = select_narrator()
     # TODO: Check if player wants to resume a story instead of always creating a new one.
     story = create_story()
+
+    # story = continue_story()
     run_story(story, narrator)
