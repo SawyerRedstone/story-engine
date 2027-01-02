@@ -1,14 +1,6 @@
 import tomllib
-from dataclasses import dataclass
-from typing import Any
 
-
-@dataclass(frozen=True)
-class Scenario:
-    title: str
-    opening: str
-    # TODO: Give each section a keyword that says when narrator should see it.
-    narrator_knowledge: dict[str, Any]
+from story_engine.schemas import Scenario
 
 
 def load_scenario(path: str) -> Scenario:

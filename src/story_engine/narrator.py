@@ -8,7 +8,7 @@ from typing import Any, Protocol
 from google import genai
 from google.genai.interactions import ModelParam  # Adds ModelParam for type checkers.
 
-from story_engine.story import Message
+from story_engine.schemas import Message
 
 
 class Narrator(Protocol):
@@ -84,3 +84,8 @@ NARRATORS = {
     "manual": ManualNarrator,
     "fake": FakeNarrator,
 }
+
+
+def create_narrator(narrator_name: str) -> Narrator:
+    """Create an instance of the chosen narrator, or crash if no narrator with that name is found."""
+    return NARRATORS[narrator_name]()

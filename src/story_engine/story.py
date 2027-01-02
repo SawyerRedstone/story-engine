@@ -1,25 +1,42 @@
 import json
-from dataclasses import asdict, dataclass
+from dataclasses import asdict
+from datetime import datetime
 from pathlib import Path
-from typing import Literal
 
-from story_engine.scenario import Scenario
-
-
-@dataclass(frozen=True)
-class Message:
-    role: Literal["narrator", "player"]
-    content: str
+from story_engine.context import select_knowledge
+from story_engine.narrator import Narrator
+from story_engine.scenario import load_scenario
+from story_engine.schemas import Message, Scenario, Story
 
 
-@dataclass
-class Story:
-    """Here belongs any data related to a player's current run of a scenario."""
+def advance_story(story: Story, player_message: str, narrator: Narrator) -> str | None:
+    """Add the player's message, get the narrator's reply, and save the story."""
+    # Add the player's response to story.
+    story.messages.append(Message("player", player_message))
+    # Try to get the narrator's response and add it to story if the attempt was successful.
+    narrator_response = narrator.narrate(story.messages, select_knowledge(story))
+    if narrator_response:
+        story.messages.append(Message("narrator", narrator_response))
+    save_story(story)
+    return narrator_response
 
-    scenario: Scenario
-    messages: list[Message]
-    player_character: str
-    save_path: str
+
+def create_story(character_name: str, character_description: str) -> Story:
+    scenario = load_scenario("scenarios/magic_school.toml")
+
+    timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+    story = Story(
+        scenario=scenario,
+        messages=[],
+        player_character=character_description,
+        save_path=f"saves/{timestamp}.json",
+    )
+
+    # Add player character's name to the opening.
+    formatted_opening = story.scenario.opening.replace("{name}", character_name)
+    story.messages.append(Message("narrator", formatted_opening))
+
+    return story
 
 
 def save_story(story: Story) -> None:
@@ -36,35 +53,25 @@ def save_story(story: Story) -> None:
     story_path.write_text(json_text, encoding="utf-8")
 
 
-def continue_story() -> Story:
-    """Load a story to continue playing."""
-
-    print("Which story would you like to continue?")
-
+def get_stories() -> list[Story]:
     # Order saves to get most recently updated first.
     files = Path("saves").iterdir()
-    sorted_files = sorted(files, key=lambda path: path.stat().st_mtime, reverse=True)
+    story_paths = sorted(files, key=lambda path: path.stat().st_mtime, reverse=True)
 
-    # Load each file into a list.
-    story_dicts = []
-    for file in sorted_files:
-        json_string = file.read_text(encoding="utf-8")
-        data = json.loads(json_string)
-        story_dicts.append(data)
+    stories = []
+    for path in story_paths:
+        stories.append(load_story(path))
+    return stories
 
-    # Display the last player message in each story.
-    for i, story_dict in enumerate(story_dicts, 1):
-        # TODO: Maybe add something later so it doesn't crash if no player message exists, e.g. after an undo.
-        last_player_message = story_dict["messages"][-2]
-        print(f"{i}: {last_player_message['content']}")
 
-    story_index = int(input("Type the save number here: ")) - 1
+def load_story(path: Path) -> Story:
+    json_string = path.read_text(encoding="utf-8")
+    story_data = json.loads(json_string)
 
-    data = story_dicts[story_index]
-    scenario = Scenario(**data["scenario"])
-    messages = [Message(**message) for message in data["messages"]]
-    player_character = data["player_character"]
-    save_path = data["save_path"]
+    scenario = Scenario(**story_data["scenario"])
+    messages = [Message(**message) for message in story_data["messages"]]
+    player_character = story_data["player_character"]
+    save_path = story_data["save_path"]
     return Story(
         scenario=scenario,
         messages=messages,
