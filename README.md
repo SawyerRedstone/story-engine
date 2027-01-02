@@ -8,7 +8,7 @@ Immerse is still in very early development.
 
 - Play in an example scenario, Elvicio Academy, to experience a world of magic and fame. This scenario is saved in an easy to read TOML file.
 - Pick from a selection of narrators. Currently this includes the AI Gemini and two additional non-AI narrators for testing.
-- Reread your stories at any time from the files created automatically as you play.
+- Stories save automatically as you play and can be resumed at a later time.
 
 ## Setup
 
@@ -21,7 +21,6 @@ You can then run the code by typing `uv run story-engine` into your terminal. Fr
 
 ## Future plans
 
-- Resume saved stories to continue where you left off.
 - Track important stats such as relationships and inventories.
 - Keep the story moving forward by building plot hooks based on the story up until that point.
 - Add a language immersion mode that makes the stories gradually switch into your chosen language based on what you've learned so far. 
